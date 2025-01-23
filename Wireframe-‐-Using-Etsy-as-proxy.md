@@ -22,3 +22,7 @@
 
 ## Payment Page
 ![Screenshot 2025-01-22 at 6 37 48 PM](https://github.com/user-attachments/assets/bf3a5b25-f7c9-4082-b4a2-4d5cb0eebc26)
+
+## Confirmation Page
+![Screenshot 2025-01-22 at 7 11 27 PM](https://github.com/user-attachments/assets/dd7a8eb4-785f-49a0-964b-eb7866c05b2a)
+
