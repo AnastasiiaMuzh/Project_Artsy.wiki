@@ -1,4 +1,4 @@
-## AUTHENTICATION:
+## AUTHENTICATION
 | Method | Route      | Description                                                |
 |--------|------------|------------------------------------------------------------|
 | `GET`  | `/login`   | This page displays a login form.                           |
@@ -9,7 +9,7 @@
 
 ---
 
-## PRODUCTS/HOME:
+## PRODUCTS/HOME
 | Method   | Route                    | Description                                                        |
 |----------|--------------------------|--------------------------------------------------------------------|
 | `GET`    | `/`                      | Displays the home page (list all products).                        |
@@ -22,7 +22,7 @@
 
 ---
 
-## REVIEWS:
+## REVIEWS
 | Method   | Route                                    | Description                                                        |
 |----------|------------------------------------------|--------------------------------------------------------------------|
 | `GET`    | `/products/:productId/reviews`          | Displays all reviews for the product.                              |
@@ -33,7 +33,7 @@
 
 ---
 
-## FAVORITES:
+## FAVORITES
 | Method   | Route               | Description                                                        |
 |----------|---------------------|--------------------------------------------------------------------|
 | `GET`    | `/favorites`        | Displays "My Favorite Products" for the current user (authorized only). |
@@ -42,7 +42,7 @@
 
 ---
 
-## STORES:
+## STORES
 | Method   | Route                     | Description                                                        |
 |----------|---------------------------|--------------------------------------------------------------------|
 | `GET`    | `/stores`                 | Displays a list of all stores.                                     |
