@@ -53,4 +53,20 @@
 | `PUT`    | `/stores/:storeId`        | Saves changes to the store (owner only).                           |
 | `DELETE` | `/stores/:storeId`        | Deletes the store (owner only).                                    |
 
+---
+
+## Shopping Cart
+| Method   | Route                     | Description                                                        |
+|----------|---------------------------|--------------------------------------------------------------------|
+| `GET`    | `/cart`                   | Displays the shopping cart page.                                   |
+| `POST`   | `/cart/new/:productId`    | Adds a product to the cart.                                        |
+| `DELETE` | `/cart/:productId`        | Removes a product from the cart.                                   |
+| `POST`   | `/cart/checkout`          | Processes the checkout form and completes the transaction          |
+
+
+
+
+
+
+
 
