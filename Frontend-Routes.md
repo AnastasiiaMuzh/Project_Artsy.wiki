@@ -55,7 +55,7 @@
 
 ---
 
-## Shopping Cart
+## SHOPPING CART
 | Method   | Route                     | Description                                                        |
 |----------|---------------------------|--------------------------------------------------------------------|
 | `GET`    | `/cart`                   | Displays the shopping cart page.                                   |
