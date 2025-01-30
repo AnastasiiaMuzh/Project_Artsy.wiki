@@ -1236,13 +1236,6 @@ Creates and returns a new favorite.
     * Headers:
         * Content-Type: application/json
 
-Body: 
-```
-{
-  "productId": "2"
-}
-```
-
     
 * Successful Response
     * Status Code: 201
