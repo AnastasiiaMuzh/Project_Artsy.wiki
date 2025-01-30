@@ -1314,7 +1314,7 @@ Delete an existing favorites for the current user.
 Body: 
 ```
 {
-  "message": "Successfully deleted"
+  "message": "Successfully removed from favorites"
 }
 ```
 
@@ -1329,6 +1329,6 @@ Body:
 Body: 
 ```
 {
-  "message": "Review Image couldn't be found"
+  "message": "Product not in favorites"
 }
 ```
