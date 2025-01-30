@@ -1180,7 +1180,7 @@ Body:
 {
   "message": "Review Image couldn't be found"
 }
-
+```
 
 
 ## **FAVORITES**
@@ -1218,7 +1218,7 @@ Body:
         },
 ]
 }
-
+```
 
 
 
