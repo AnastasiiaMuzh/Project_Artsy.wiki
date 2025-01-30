@@ -1180,3 +1180,161 @@ Body:
 {
   "message": "Review Image couldn't be found"
 }
+
+
+
+## **FAVORITES**
+
+
+### **Get all favorites**
+
+Returns all favorites for the current user
+
+
+* Require Authentication: true
+* Request
+    * Method: GET
+    * Route path: /api/favorites
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "Favorites": [
+     {
+            "id": 16,
+            "productId": 11,
+            "userId": 1
+            "Product": {
+                "id": 11,
+                "name": "Natural Lip Balm - Shea Butter Formula",
+                "previewImage": "https://images.pexels.com/photos/6187571/pexels-photo-6187571.jpeg?auto=compress&cs=tinysrgb&w=600",
+                "price": "6.00"
+            },
+        },
+]
+}
+
+```
+
+
+
+### **Add a Favorite**
+
+Creates and returns a new favorite.
+
+
+
+* Require Authentication: true
+* Request
+    * Method: POST
+    * Route path: /api/favorites
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "productId": "2"
+}
+```
+
+    
+* Successful Response
+    * Status Code: 201
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+   "id": 21,
+   "productId": 2,
+   "userId": 1
+}
+```
+
+
+
+    
+* Error Response: Missing input
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "errors":"product ID is missing"
+}
+```
+
+
+* Error Response: Product is not found
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "errors":"product ID is not found"
+}
+```
+
+* Error Response: product already exists
+    * Status Code: 400
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "errors":"Product already in favorites"
+}
+```
+
+    
+
+
+### **Delete a favorites**
+
+Delete an existing favorites for the current user.
+
+
+
+* Require Authentication: true
+* Require proper authorization: favorites must belong to the current user
+* Request
+    * Method: DELETE
+    * Route path: /api/favorites/:favoriteId
+    * Body: none
+* Successful Response
+    * Status Code: 200
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Successfully deleted"
+}
+```
+
+
+
+    
+* Error response: Couldn't find a favorite with the specified id
+    * Status Code: 404
+    * Headers:
+        * Content-Type: application/json
+
+Body: 
+```
+{
+  "message": "Review Image couldn't be found"
+}
