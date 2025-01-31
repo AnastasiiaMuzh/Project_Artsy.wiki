@@ -22,7 +22,7 @@ Body:
 ```
 {
     "errors": {
-        "message": "Unauthorized"
+        "message": "Authentication required"
     }
 }
 ```
