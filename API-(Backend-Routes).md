@@ -877,9 +877,7 @@ Body:
   "productId": 1,
   "buyerId": 1,
   "review": "Awesome product! Will buy again!",
-  "stars": 5,
-  "createdAt": "2021-11-19 20:39:36",
-  "updatedAt": "2021-11-19 20:39:36"
+  "stars": 5
 }
 ```
 
