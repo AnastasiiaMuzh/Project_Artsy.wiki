@@ -149,12 +149,12 @@ Body:
 ```
 {
   "email": [
-"Email provided not found."
-], 
-"password": [
-"No such user exists.", 
-"Password was incorrect."
-]
+    "Email provided not found."
+  ],
+  "password": [
+    "No such user exists.",
+    "Password was incorrect."
+  ]
 }
 ```
 
@@ -169,11 +169,11 @@ Body:
 ```
 {
     "email": [
-"This field is required."
-],
+        "This field is required."
+    ],
     "password": [
-"This field is required."
-]
+        "This field is required."
+    ]
 }
 ```
 
@@ -233,12 +233,12 @@ Body:
 Body: 
 ```
 {
-  "email": [
-    "Email address is already in use."
-],
+    "email": [
+        "Email address is already in use."
+    ],
     "username": [
-"Username is already in use."
-]
+        "Username is already in use."
+    ]
 }
 ```
 
@@ -252,21 +252,21 @@ Body:
 Body: 
 ```
 {
-  "email": [
-    "This field is required."
-],
+    "email": [
+        "This field is required."
+    ],
     "username": [
-"This field is required."
-], 
-"firstName": [
-"This field is required."
-],
-"lastName": [
-"This field is required."
-],
-"password": [
-"This field is required."
-]
+        "This field is required."
+    ],
+    "firstName": [
+        "This field is required."
+    ],
+    "lastName": [
+        "This field is required."
+    ],
+    "password": [
+        "This field is required."
+    ]
 }
 ```
 
