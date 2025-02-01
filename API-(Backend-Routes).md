@@ -419,7 +419,7 @@ Body:
   "sellerId": 1,
   "name": "Pure Cashmere Neck Warmer",
   "description": "100% Cashmere neck warmer in beautiful neutral and earthy colors.",
-  "price": "60",
+  "price": 60,
   "category": "Scarves",
   "createdAt": "2021-11-19 20:39:36",
   "updatedAt": "2021-11-19 20:39:36" ,
@@ -1126,7 +1126,7 @@ Delete an existing image for a Product.
 * Require proper authorization: Product must belong to the current user
 * Request
     * Method: DELETE
-    * Route path: /api/products/:productsId/:url
+    * Route path: /api/products/:productsId/:imageId
     * Body: none
 * Successful Response
     * Status Code: 200
