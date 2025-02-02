@@ -313,7 +313,7 @@ Body:
 
 
 
-## **Add Query Filters to Get All Products**
+### **Add Query Filters to Get All Products**
 
 
 ```
