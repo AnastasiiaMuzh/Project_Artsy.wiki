@@ -298,10 +298,10 @@ Body:
     {
       "id": 1,
       "name": "Pure Cashmere Neck Warmer",
-      "storeId": 1,
+      "sellerId": 1,
       "description": "100% Cashmere neck warmer in beautiful neutral and earthy colors.",
       "price": 60,
-	"category": "Scarf"
+      "category": "Scarf",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
       "avgRating": 4.5,
