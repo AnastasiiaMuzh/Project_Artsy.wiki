@@ -1263,9 +1263,7 @@ Creates and returns a new favorite.
 Body: 
 ```
 {
-   "id": 21,
-   "productId": 2,
-   "userId": 1
+   "productId": 2
 }
 ```
 
@@ -1280,7 +1278,9 @@ Body:
 Body: 
 ```
 {
-  "errors":"product ID is missing"
+  "errors": {
+    "productId": "Product ID is required"
+  }
 }
 ```
 
@@ -1293,7 +1293,7 @@ Body:
 Body: 
 ```
 {
-  "errors":"product ID is not found"
+  "message": "Product not found"
 }
 ```
 
@@ -1305,7 +1305,7 @@ Body:
 Body: 
 ```
 {
-  "errors":"Product already in favorites"
+  "message":" Product already in favorites"
 }
 ```
 
