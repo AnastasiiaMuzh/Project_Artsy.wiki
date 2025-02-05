@@ -1350,3 +1350,245 @@ Body:
   "message": "Product not in favorites"
 }
 ```
+
+
+
+## **CART ROUTES**
+
+### **All endpoints in this section require authentication**
+
+All endpoints require a user to be logged in. If not authenticated, the user will receive a `401 Unauthorized` error.
+
+#### **Error Response: Require Authentication**
+- **Status Code:** 401
+- **Headers:**
+  - Content-Type: application/json
+- **Body:**
+```json
+{
+    "errors": {
+        "message": "Authentication required"
+    }
+}
+```
+
+---
+
+### **Get User's Shopping Cart**
+Returns the current user's shopping cart with product details and the total price.
+
+- **Require Authentication:** true  
+- **Request:**  
+  - **Method:** GET  
+  - **Route path:** `/api/cart`  
+  - **Body:** none  
+- **Successful Response:**  
+  - **Status Code:** 200  
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+  {
+    "success": true,
+    "cart": [
+      {
+        "id": 1,
+        "productId": 1,
+        "quantity": 2,
+        "product": {
+          "name": "Product Name",
+          "price": 19.99,
+          "imageUrl": "https://example.com/image.jpg"
+        }
+      }
+    ],
+    "totalPrice": 39.98,
+    "itemCount": 1
+  }
+  ```
+- **Error Response:** Internal Server Error
+  - **Status Code:** 500
+  - **Body:**
+  ```json
+  {
+    "error": "Failed to fetch cart. Please try again later."
+  }
+  ```
+
+---
+
+### **Add Item to Cart**
+Adds a product to the current user's shopping cart.
+
+- **Require Authentication:** true
+- **Request:**
+  - **Method:** POST
+  - **Route path:** `/api/cart/item`
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+  {
+    "productId": 1,
+    "quantity": 2
+  }
+  ```
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Body:**
+  ```json
+  {
+    "message": "Item added to cart",
+    "itemId": 1,
+    "quantity": 2,
+    "productId": 1
+  }
+  ```
+- **Error Responses:**
+  - **Missing required field:**
+    ```json
+    { "error": "Missing required field: productId" }
+    ```
+  - **Invalid product ID or quantity:**
+    ```json
+    { "error": "Invalid product ID format" }
+    ```
+  - **Product not found:**
+    ```json
+    { "error": "Product not found" }
+    ```
+  - **Self-purchase attempt:**
+    ```json
+    { "error": "Cannot add your own product to cart" }
+    ```
+  - **Internal server error:**
+    ```json
+    { "error": "Internal server error. Please try again later." }
+    ```
+
+---
+
+### **Decrease Item Quantity in Cart**
+Decreases the quantity of an item in the cart. If the quantity reaches zero, the item is removed.
+
+- **Require Authentication:** true
+- **Request:**
+  - **Method:** PATCH
+  - **Route path:** `/api/cart/item/:item_id`
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+  {
+    "quantity": 1
+  }
+  ```
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
+  ```json
+  {
+    "message": "Cart item quantity updated",
+    "itemId": 1,
+    "newQuantity": 1
+  }
+  ```
+- **Error Responses:**
+  - **Invalid quantity:**
+    ```json
+    { "error": "Quantity must be at least 1" }
+    ```
+  - **Cart item not found:**
+    ```json
+    { "error": "Cart item not found" }
+    ```
+  - **Unauthorized access:**
+    ```json
+    { "error": "Not authorized to modify this cart" }
+    ```
+  - **Internal server error:**
+    ```json
+    { "error": "Internal server error. Please try again later." }
+    ```
+
+---
+
+### **Remove Item from Cart**
+Removes an item from the cart.
+
+- **Require Authentication:** true
+- **Request:**
+  - **Method:** DELETE
+  - **Route path:** `/api/cart/items/:item_id`
+  - **Body:** none
+- **Successful Response:**
+  - **Status Code:** 200
+  - **Body:**
+  ```json
+  {
+    "success": true,
+    "message": "Item removed",
+    "itemId": 1
+  }
+  ```
+- **Error Responses:**
+  - **Cart item not found:**
+    ```json
+    { "error": "Cart item not found" }
+    ```
+  - **Unauthorized access:**
+    ```json
+    { "error": "Not authorized to modify this cart" }
+    ```
+  - **Internal server error:**
+    ```json
+    { "error": "Internal server error. Please try again later." }
+    ```
+
+---
+
+### **Checkout**
+Processes the cart checkout and creates an order.
+
+- **Require Authentication:** true
+- **Request:**
+  - **Method:** POST
+  - **Route path:** `/api/cart/checkout`
+  - **Headers:**
+    - Content-Type: application/json
+  - **Body:**
+  ```json
+  {
+    "shippingAddress": "123 Main St, City, Country"
+  }
+  ```
+- **Successful Response:**
+  - **Status Code:** 201
+  - **Body:**
+  ```json
+  {
+    "message": "Order created",
+    "orderId": 1,
+    "total": 39.98,
+    "buyerName": "John Doe",
+    "shippingAddress": "123 Main St, City, Country",
+    "email": "john.doe@example.com"
+  }
+  ```
+- **Error Responses:**
+  - **Missing shipping address:**
+    ```json
+    { "error": "Shipping address is required" }
+    ```
+  - **Empty cart:**
+    ```json
+    { "error": "Cart is empty" }
+    ```
+  - **Internal server error:**
+    ```json
+    { "error": "Checkout failed. Please try again later." }
+    ```
+
+
+
+
