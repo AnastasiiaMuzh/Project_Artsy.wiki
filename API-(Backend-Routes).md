@@ -113,7 +113,7 @@ Logs in a current user with valid credentials and returns the current user's inf
 Body: 
 ```
 {
-  "identifier": "demo@aa.io",
+  "email": "demo@aa.io",
   "password": "password"
 }
 ```
