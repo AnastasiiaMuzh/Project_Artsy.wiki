@@ -1,5 +1,6 @@
 # Feature List
-- User authentication and authorization
+- User authentication and authorization.
+
 ##🏡 Home Page
 - View all activity categories (Any user).
 - Select a category to navigate to the Location Page (Any user).
